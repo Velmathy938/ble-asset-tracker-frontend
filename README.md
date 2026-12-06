@@ -41,5 +41,5 @@ Files: `test_api_client.py` (HTTP boundary, config, fixtures), `test_formatting.
 ## Known limitations
 - The asset selector is in the sidebar, outside the auto-refresh fragment, so newly appearing assets show up in it after the next interaction or "Refresh now".
 - Sidebar button enabled/disabled state is based on the latest replay status at the last full rerun; start/stop are idempotent so a stale state is harmless.
-- Pinned dependency versions in `requirements.txt` still need a clean-install check.
-- Screenshots and the demo recording are not included yet (see `TEST_REPORT.md`).
+- Dependency pins were install-tested once on Windows with Python 3.11.9 (see `TEST_REPORT.md`).
+- Evidence (screenshots and a fixture-mode demo video) is in `evidence/`. Everything involving a real backend is still NOT RUN (see `TEST_REPORT.md`).
