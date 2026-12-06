@@ -1,0 +1,7 @@
+# Pinned versions. NOTE: these were chosen for Python 3.11 but were NOT install-tested in the
+# authoring sandbox (no network). Verify with a clean install and update if pip rejects one.
+streamlit==1.41.1
+plotly==5.24.1
+requests==2.32.3
+python-dotenv==1.0.1
+pytest==8.3.4

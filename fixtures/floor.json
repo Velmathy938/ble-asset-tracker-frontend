@@ -1,0 +1,80 @@
+{
+  "floor_id": "floor-1",
+  "coordinate_unit": "m",
+  "bounds": {
+    "xmin": 0,
+    "xmax": 10,
+    "ymin": 0,
+    "ymax": 8
+  },
+  "geometry_source": "illustrative",
+  "rooms": [
+    {
+      "room_id": "R1",
+      "name": "Room 1",
+      "polygon": [
+        [
+          0,
+          0
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          5,
+          8
+        ],
+        [
+          0,
+          8
+        ]
+      ]
+    },
+    {
+      "room_id": "R2",
+      "name": "Room 2 (restricted)",
+      "polygon": [
+        [
+          5,
+          0
+        ],
+        [
+          10,
+          0
+        ],
+        [
+          10,
+          8
+        ],
+        [
+          5,
+          8
+        ]
+      ],
+      "restricted": true
+    }
+  ],
+  "anchors": [
+    {
+      "anchor_id": "A1",
+      "x": 1,
+      "y": 1
+    },
+    {
+      "anchor_id": "A2",
+      "x": 9,
+      "y": 1
+    },
+    {
+      "anchor_id": "A3",
+      "x": 9,
+      "y": 7
+    },
+    {
+      "anchor_id": "A4",
+      "x": 1,
+      "y": 7
+    }
+  ]
+}

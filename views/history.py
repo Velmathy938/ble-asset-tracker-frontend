@@ -1,0 +1,56 @@
+from __future__ import annotations
+
+from typing import Any, Dict, List, Optional
+
+import plotly.graph_objects as go
+
+from formatting import is_number, sort_chronological
+from views.floor import build_floor_figure
+
+_COLORS = ["#0072B2", "#D55E00", "#009E73", "#CC79A7", "#E69F00", "#56B4E9", "#000000"]
+
+
+def build_rssi_figure(items: List[Dict[str, Any]]) -> go.Figure:
+    """One line per anchor vs replay sequence. Null RSSI stays a gap; floor changes also break the line."""
+    ordered = sort_chronological(items)
+    anchors = sorted({k for it in ordered for k in (it.get("rssi") or {})})
+    fig = go.Figure()
+    for i, anchor in enumerate(anchors):
+        xs, ys, prev_floor = [], [], None
+        for it in ordered:
+            if prev_floor is not None and it.get("floor_id") != prev_floor:
+                xs.append(None); ys.append(None)
+            prev_floor = it.get("floor_id")
+            v = (it.get("rssi") or {}).get(anchor)
+            xs.append(it.get("sequence"))
+            ys.append(v if is_number(v) else None)
+        fig.add_trace(go.Scatter(x=xs, y=ys, mode="lines+markers", name=anchor, connectgaps=False,
+                                 line=dict(color=_COLORS[i % len(_COLORS)]), marker=dict(size=5)))
+    fig.update_layout(height=320, margin=dict(l=10, r=10, t=30, b=10), uirevision="rssi",
+                      xaxis_title="Sequence (replay order)", yaxis_title="RSSI (dBm)",
+                      legend=dict(orientation="h", yanchor="bottom", y=-0.35, xanchor="left", x=0))
+    return fig
+
+
+def render_history(st, floor: Optional[Dict[str, Any]], asset_id: Optional[str],
+                   items: Optional[List[Dict[str, Any]]]) -> None:
+    if not asset_id:
+        st.info("Select an asset in the sidebar to see its history.")
+        return
+    if not items:
+        st.info(f"No history for {asset_id} yet.")
+        return
+    st.caption(f"Last {len(items)} record(s) for {asset_id}, oldest to newest.")
+    if floor:
+        ff = build_floor_figure(floor, [], selected_id=asset_id, path_items=items, height=420)
+        if ff.path_points:
+            st.plotly_chart(ff.fig, use_container_width=True, key="history_path", config={"displaylogo": False})
+        else:
+            st.info("No history records with coordinates on the displayed floor.")
+        if ff.path_other_floor:
+            st.caption(f"{ff.path_other_floor} record(s) on other floors are not drawn; lines never join different floors.")
+    if any(it.get("rssi") for it in items):
+        st.plotly_chart(build_rssi_figure(items), use_container_width=True, key="rssi_chart",
+                        config={"displaylogo": False})
+    else:
+        st.caption("No RSSI values in this history.")

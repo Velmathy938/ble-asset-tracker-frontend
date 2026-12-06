@@ -1,0 +1,20 @@
+{
+  "items": [
+    {
+      "alert_id": "a-1",
+      "asset_id": "demo-02",
+      "type": "zone_violation",
+      "observed_at": "2026-12-05T12:00:05Z",
+      "message": "Entered restricted zone R2",
+      "sequence": 3
+    },
+    {
+      "alert_id": "a-2",
+      "asset_id": "demo-03",
+      "type": "info",
+      "observed_at": "2026-12-05T12:00:09Z",
+      "message": "Fixture informational alert: no position available",
+      "sequence": 1
+    }
+  ]
+}

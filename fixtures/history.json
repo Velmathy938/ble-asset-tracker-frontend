@@ -1,0 +1,186 @@
+{
+  "demo-01": [
+    {
+      "asset_id": "demo-01",
+      "floor_id": "floor-1",
+      "observed_at": "2026-12-05T12:00:00Z",
+      "source_timestamp": null,
+      "x": 0.8,
+      "y": 1.0,
+      "room_id": "R1",
+      "confidence": null,
+      "confidence_kind": "unavailable",
+      "source": "dataset_replay",
+      "model_mode": "mock",
+      "rssi": {
+        "A1": -60,
+        "A2": -80,
+        "A3": null,
+        "A4": -75
+      },
+      "sequence": 1
+    },
+    {
+      "asset_id": "demo-01",
+      "floor_id": "floor-1",
+      "observed_at": "2026-12-05T12:00:02Z",
+      "source_timestamp": null,
+      "x": 1.2,
+      "y": 1.8,
+      "room_id": "R1",
+      "confidence": null,
+      "confidence_kind": "unavailable",
+      "source": "dataset_replay",
+      "model_mode": "mock",
+      "rssi": {
+        "A1": -62,
+        "A2": -79,
+        "A3": -85,
+        "A4": -72
+      },
+      "sequence": 2
+    },
+    {
+      "asset_id": "demo-01",
+      "floor_id": "floor-1",
+      "observed_at": "2026-12-05T12:00:04Z",
+      "source_timestamp": null,
+      "x": 1.6,
+      "y": 2.4,
+      "room_id": "R1",
+      "confidence": null,
+      "confidence_kind": "unavailable",
+      "source": "dataset_replay",
+      "model_mode": "mock",
+      "rssi": {
+        "A1": -64,
+        "A2": null,
+        "A3": -84,
+        "A4": -70
+      },
+      "sequence": 3
+    },
+    {
+      "asset_id": "demo-01",
+      "floor_id": "floor-1",
+      "observed_at": "2026-12-05T12:00:06Z",
+      "source_timestamp": null,
+      "x": 1.8,
+      "y": 2.8,
+      "room_id": "R1",
+      "confidence": null,
+      "confidence_kind": "unavailable",
+      "source": "dataset_replay",
+      "model_mode": "mock",
+      "rssi": {
+        "A1": -65,
+        "A2": -78,
+        "A3": -83,
+        "A4": -69
+      },
+      "sequence": 4
+    },
+    {
+      "asset_id": "demo-01",
+      "floor_id": "floor-1",
+      "observed_at": "2026-12-05T12:00:08Z",
+      "source_timestamp": null,
+      "x": 2.0,
+      "y": 3.0,
+      "room_id": "R1",
+      "confidence": null,
+      "confidence_kind": "unavailable",
+      "source": "dataset_replay",
+      "model_mode": "mock",
+      "rssi": {
+        "A1": -65,
+        "A2": null,
+        "A3": -82,
+        "A4": -68
+      },
+      "sequence": 5
+    }
+  ],
+  "demo-02": [
+    {
+      "asset_id": "demo-02",
+      "floor_id": "floor-1",
+      "observed_at": "2026-12-05T12:00:01Z",
+      "source_timestamp": null,
+      "x": 6.0,
+      "y": 3.0,
+      "room_id": "R2",
+      "confidence": 0.55,
+      "confidence_kind": "uncalibrated_score",
+      "source": "dataset_replay",
+      "model_mode": "mock",
+      "rssi": {
+        "A1": -82,
+        "A2": -61,
+        "A3": -74,
+        "A4": null
+      },
+      "sequence": 1
+    },
+    {
+      "asset_id": "demo-02",
+      "floor_id": "floor-1",
+      "observed_at": "2026-12-05T12:00:03Z",
+      "source_timestamp": null,
+      "x": 6.5,
+      "y": 4.0,
+      "room_id": "R2",
+      "confidence": 0.6,
+      "confidence_kind": "uncalibrated_score",
+      "source": "dataset_replay",
+      "model_mode": "mock",
+      "rssi": {
+        "A1": -83,
+        "A2": -62,
+        "A3": -72,
+        "A4": -88
+      },
+      "sequence": 2
+    },
+    {
+      "asset_id": "demo-02",
+      "floor_id": "floor-1",
+      "observed_at": "2026-12-05T12:00:05Z",
+      "source_timestamp": null,
+      "x": 7.0,
+      "y": 5.0,
+      "room_id": "R2",
+      "confidence": 0.62,
+      "confidence_kind": "uncalibrated_score",
+      "source": "dataset_replay",
+      "model_mode": "mock",
+      "rssi": {
+        "A1": -85,
+        "A2": -63,
+        "A3": -70,
+        "A4": -90
+      },
+      "sequence": 3
+    }
+  ],
+  "demo-03": [
+    {
+      "asset_id": "demo-03",
+      "floor_id": "floor-1",
+      "observed_at": "2026-12-05T12:00:09Z",
+      "source_timestamp": null,
+      "x": null,
+      "y": null,
+      "room_id": null,
+      "confidence": null,
+      "confidence_kind": "unavailable",
+      "source": "dataset_replay",
+      "model_mode": "mock",
+      "rssi": {
+        "A1": null,
+        "A2": null
+      },
+      "sequence": 1
+    }
+  ]
+}
